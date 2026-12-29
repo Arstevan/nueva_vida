@@ -76,20 +76,23 @@
 <section id="inicio" class="banner">
   <div class="slider">
 
-    <div class="slide active">
-      <img src="{{ url_for('static', filename='Imagenes/iglesia culto.jpeg') }}">
-    </div>
 
     <div class="slide">
       <img src="{{ url_for('static', filename='Imagenes/PORTADA_NV.jpg') }} ">
     </div>
 
-    <div class="slide">
-      <img src="{{ url_for('static', filename='Imagenes/jovenes .jpeg') }}">
+    <div class="slide active">
+      <img src="{{ url_for('static', filename='Imagenes/iglesia culto.jpeg') }}">
     </div>
+
 
     <div class="slide">
       <img src="{{ url_for('static', filename='Imagenes/DIA DE LAS MADRES NV.png') }}">
+    </div> 
+
+
+    <div class="slide">
+      <img src="{{ url_for('static', filename='Imagenes/mujeres_sanas.jpeg') }}">
     </div> 
 
     <!-- Flechas -->
@@ -247,18 +250,21 @@ hermanos en la fe, los cuales tomaron la decisión de constituirse bajo el nombr
   <h3>Disfruta de las últimas prédicas de nuestras escuelas dominicales</h3>
 
   <div class="videos">
+     <iframe src="https://www.youtube.com/embed/fpQn_jwQGko" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/SXhRLH_Q7xU" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/8Wuu3ypLG9s" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/MK6gsj7XMnU" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/3VHDmxm9lHk" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/o5p5qErcgMo" allowfullscreen></iframe>
     <iframe src="https://www.youtube.com/embed/V-jJhPTflqw" allowfullscreen></iframe>
     <iframe src="https://www.youtube.com/embed/ek2QzvO3Ogo?start=6" allowfullscreen></iframe>
     <iframe src="https://www.youtube.com/embed/tGGTcP14lWQ?start=61" allowfullscreen></iframe>
     <iframe src="https://www.youtube.com/embed/pDQBF0RPkxM" allowfullscreen></iframe>
-    <iframe src="https://www.youtube.com/embed/LVSP2F29IY?t=1590s" allowfullscreen></iframe>
-    <iframe src="https://www.youtube.com/embed/7dv2SdnK-Lo?t=11s" allowfullscreen></iframe>
-    <iframe src="https://www.youtube.com/embed/VUVc_xrXgNc?t=51s" allowfullscreen></iframe>
-    <iframe src="https://www.youtube.com/embed/Jeqw7Oyee1k?t=11s" allowfullscreen></iframe>
-    <iframe src="https://www.youtube.com/embed/rPLpfYoVh-E?t=23s" allowfullscreen></iframe>
-    <iframe src="https://www.youtube.com/embed/UCuHkJtc4b4?t=855s" allowfullscreen></iframe>
-  </div>
-</section>
+    
+    
+    
+</section> 
+
 
 <section id="consejeria" class="consejeria">
 
@@ -271,32 +277,29 @@ hermanos en la fe, los cuales tomaron la decisión de constituirse bajo el nombr
   </div>
 
   <div class="consejeria-container">
-
     <div class="card-login">
-
       <div class="login-icon">
         <i class="fas fa-hands-praying"></i>
       </div>
 
       <h3>Acceso al Sistema</h3>
-
       <p>
         Miembros y consejeros pueden ingresar desde aquí para
         gestionar sus citas y acceder a sus funciones.
       </p>
 
       <div class="card-buttons">
-        <a href="{{ url_for('login') }}" class="btn-login">
-          Iniciar Sesión
-        </a>
+        <a href="{{ url_for('login') }}" class="btn-login">Iniciar Sesión</a>
+        <a href="{{ url_for('registro') }}" class="btn-registro">Crear Cuenta</a>
+      </div>
 
-        <a href="{{ url_for('registro') }}" class="btn-registro">
-          Crear Cuenta
+      <div style="margin-top: 20px;">
+        <a href="{{ url_for('olvidar_password') }}" style="font-size: 0.85rem; color: #666; text-decoration: underline;">
+          ¿Olvidaste tu contraseña?
         </a>
       </div>
 
     </div>
-
   </div>
 
 </section>
@@ -328,48 +331,45 @@ hermanos en la fe, los cuales tomaron la decisión de constituirse bajo el nombr
 
 
 <section class="contacto" id="contacto">
-
   <h2>Contáctanos</h2>
 
-  <div class="contenedor-contacto">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert" style="text-align: center; color: #4CAF50; margin-bottom: 15px; font-weight: bold;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
 
-    <!-- IZQUIERDA -->
+  <div class="contenedor-contacto">
     <div class="info">
       <h3>Ubicación</h3>
-
       <div class="mapa">
-  <iframe 
-    src="https://www.google.com/maps?q=10.9979607,-74.8208442&z=15&output=embed"
-    width="100%" 
-    height="300" 
-    style="border:0;" 
-    allowfullscreen="" 
-    loading="lazy">
-  </iframe>
-</div>
-
-      <p>📍Cra. 42h #84-54, Nte. Centro Historico, Barranquilla, Atlántico</p>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3923.136868661604!2d-74.82147322525792!3d11.
+          00208168913936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d2a4468f7fd%3A0x67a99f1c30531c34!
+          2sCra.+42h+%2384-54%2C+Nte.+Centro+Historico%2C+Barranquilla%2C+Atl%C3%A1ntico!5e0!3m2!1ses-419!2sco!4v1684346788572!5m2!1ses-419!2sco" 
+          width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+      <p>📍 Cra. 42h #84-54, Nte. Centro Historico, Barranquilla, Atlántico</p>
       <p>📞 Teléfono: 300 826 1039</p>
       <p>✉️ Email: iglesianuevavidabq@gmail.com</p>
     </div>
 
-    <!-- DERECHA -->
     <div class="formulario">
       <h3>Déjanos un mensaje</h3>
-
-      <form>
-        <input type="text" placeholder="Nombre" required>
-        <input type="tel" placeholder="Teléfono" required>
-        <textarea placeholder="Mensaje" required></textarea>
+      <form action="/contacto" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="tel" name="telefono" placeholder="Teléfono" required>
+        <textarea name="mensaje" placeholder="Mensaje" required></textarea>
 
         <button type="submit">Enviar mensaje</button>
       </form>
-
-
     </div>
-
   </div>
-
 </section>
 
 <footer class="footer">
